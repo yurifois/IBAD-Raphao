@@ -1,0 +1,18 @@
+// Montagem do site. Com PUBLIC_FORM_URL e DRIVE_SEGREDO, baixa as pastas do Drive para .drive/ e monta com elas;
+// sem as duas, usa conteudo/. Falha de rede ou de acesso para a montagem, e o site que está no ar continua como estava.
+import fs from 'node:fs';import path from 'node:path';import {html} from './docx.mjs';
+const url=process.env.PUBLIC_FORM_URL,segredo=process.env.DRIVE_SEGREDO,S=path.resolve(import.meta.dirname,'..'),D=path.join(S,'.drive');
+const DOC='application/vnd.google-apps.document',DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document',EXT={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','application/pdf':'.pdf'},MAX=25e6;
+const seguro=n=>n.normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').trim().replace(/^\.+|\.+$/g,'')||'sem nome';
+async function pedir(corpo){for(let i=1;;i++)try{const r=await fetch(url,{method:'POST',body:JSON.stringify({...corpo,segredo}),signal:AbortSignal.timeout(120000)}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}catch(e){if(i>=3)throw Error(`O Drive não respondeu (${corpo.acao}): ${e.message}`);await new Promise(o=>setTimeout(o,1500*i))}}
+if(url&&segredo){const{arquivos}=await pedir({acao:'indice',gancho:process.env.DEPLOY_HOOK||''});fs.rmSync(D,{recursive:true,force:true});const alvo=new Map(),pastas=new Set();
+ for(const a of arquivos.sort((x,y)=>x.mod<y.mod?-1:1)){const c=a.cam.split('/').map(seguro);if(!a.cam||c.length>2||!/^0[1-9]/.test(c[0]))continue;pastas.add(c[0]);
+  let n=seguro(a.n);const word=a.tipo===DOC||a.tipo===DOCX;if(word)n=n.replace(/\.docx?$/i,'')+'.html';else if(EXT[a.tipo]){if(!/\.(jpe?g|png|webp|pdf)$/i.test(n))n+=EXT[a.tipo]}else if(!/\.hei[cf]$/i.test(n))continue;
+  alvo.set([...c,n].join('/'),{...a,word})} // dois com o mesmo nome: fica o mais recente
+ for(const n of ['08 Transparência (só PDF)','09 Logos (só imagem)'])if(![...pastas].some(p=>p.startsWith(n.slice(0,2))))fs.mkdirSync(path.join(D,n),{recursive:true}); // pastas vazias não vêm na lista
+ const fila=[...alvo];await Promise.all(Array.from({length:4},async()=>{for(let x;x=fila.shift();){const[f,a]=x,o=path.join(D,f);fs.mkdirSync(path.dirname(o),{recursive:true});
+  if(/\.hei[cf]$/i.test(f)){fs.writeFileSync(o,'');continue}if(a.tam>MAX){console.log('AVISO',f+': maior que 25 MB');continue}
+  const b=Buffer.from((await pedir({acao:'arquivo',id:a.id})).dados,'base64');if(!a.word){fs.writeFileSync(o,b);continue}
+  let h;try{h=html(b)}catch(e){console.log('AVISO',f+': '+e.message);continue}fs.writeFileSync(o,h)}}));
+ console.log(`Drive: ${arquivos.length} arquivos na pasta, ${alvo.size} usados.`);process.env.CONTEUDO=D}else console.log('Drive ainda não ligado: usando conteudo/.');
+await import('./preparar.mjs');

@@ -69,7 +69,7 @@ const site={inicio:{frase:puro(ps(T(ini,'frase-de-abertura'))[0]),missao:ps(T(in
  presidente:{nome:puro(ps(T(pr,'nome'))[0]),cargo:puro(ps(T(pr,'cargo'))[0]),msg:ps(T(pr,'mensagem')),foto:(await imgs(principal('06')))[0]||null},
  oque:{frase:puro(ps(T(oq,'frase'))[0]),partes:oq.filter(p=>chave(p.h)!='frase').map(p=>({h:p.h,s:sub(p)}))},
  crie:{h:cr.h,ps:ps(cr),etapas:linhas({i:cr.i.filter(x=>x.l)})},leis:{h:le.h,ps:sub(le)[0].i.map(x=>x.h),lista:leis},
- contato:ps(co).map(h=>{const m=h.match(/^<b>(.*?):?\s*<\/b>\s*:?\s*(.*)$/);return m?{b:puro(m[1]),h:m[2]}:{b:'',h}}),
+ contato:ps(co).map(h=>{if(!h.includes('<a '))h=h.replace(/\(?\d{2}\)?\s*9?\d{4}[-\s]?\d{4}/,n=>`<a href="tel:+55${n.replace(/\D/g,'')}">${n}</a>`);const m=h.match(/^<b>(.*?):?\s*<\/b>\s*:?\s*(.*)$/);return m?{b:puro(m[1]),h:m[2]}:{b:'',h}}),
  docs:ls(principal('08')).filter(n=>/\.pdf$/i.test(n)).map(n=>{const f=`/docs/${chave(semExt(n))}.pdf`;fs.copyFileSync(path.join(principal('08'),n),path.join(PUB,f));return{t:semExt(n),u:f}}),
  logos:await imgs(principal('09'),/^ibad$/),projetos,realizados,artistas};
 for(const f of fs.readdirSync(path.join(PUB,'img')))if(!usados.has(f))fs.rmSync(path.join(PUB,'img',f));

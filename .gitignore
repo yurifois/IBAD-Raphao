@@ -5,3 +5,4 @@ public/img/
 public/docs/
 src/dados/site.json
 .env*
+.drive/
