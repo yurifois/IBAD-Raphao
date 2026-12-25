@@ -1,0 +1,6 @@
+---
+import Pagina from './Pagina.astro';import Topo from './Topo.astro';import Sobre from './Sobre.astro';import Blocos from './Blocos.astro';import Midia from './Midia.astro';import Orcamento from './Orcamento.astro';
+const {p}=Astro.props;const g=p.galeria.length>1?p.galeria:[];
+---
+<Pagina titulo={p.nome} desc={p.frase} foto={p.capa}><Topo volta={[p.tipo=='realizado'?'/#realizados':'/#projetos','Todos os projetos']} titulo={p.nome} frase={p.frase} forma={p.forma}><a class="btn" href="#orcamento">Faça seu orçamento</a></Topo>
+<Sobre p={p}/><Blocos blocos={p.blocos} slug={p.slug}/><Midia fotos={g} videos={p.videos}/><Orcamento p={p}/></Pagina>

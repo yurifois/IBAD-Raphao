@@ -1,0 +1,4 @@
+---
+const {i,grande=false}=Astro.props;const soLink=h=>/^<a href="[^"]*">[^<]*<\/a>$/.test(h),bt=h=>h.replace('<a ','<a class="btn alt" ');
+---
+{i.map(x=>x.t=='h'?<h3 set:html={x.h}/>:x.l?(()=>{const G=x.t,par=x.l.some(q=>q.b);return <G class:list={['lst',par?'par':'sim2',x.l.length>(par?4:5)&&'col2']}>{x.l.map(q=><li>{q.b&&<b set:html={q.b}/>}<span set:html={q.h}/></li>)}</G>})():soLink(x.h)?<p class="bt" set:html={bt(x.h)}/>:<p class:list={[grande&&'big']} set:html={x.h}/>)}

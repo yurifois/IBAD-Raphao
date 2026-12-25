@@ -1,0 +1,4 @@
+---
+const {f,sizes='100vw',classe='',pronta=false,...r}=Astro.props;
+---
+<img src={f.src} srcset={f.set} sizes={sizes} width={f.w} height={f.h} alt={f.alt} class:list={[classe,f.contida&&'dk']} style={f.pos?`object-position:${f.pos}`:undefined} loading={pronta?'eager':'lazy'} decoding="async" {...r}>

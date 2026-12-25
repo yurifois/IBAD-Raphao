@@ -1,0 +1,8 @@
+---
+import Foto from './Foto.astro';const {p}=Astro.props;const art=p.tipo=='artista';
+const f=[p.capa,...(p.galeria.length==1?p.galeria:[])].filter(Boolean),nums=p.numeros,dentro=nums.length<4;
+const Nums=nums;
+---
+<section class="s" id="sobre"><div class:list={['w two sb',!f.length&&'semfoto']}>{f.length?<div class:list={['fs',f.length>1&&'duas']}>{f.map(x=><Foto f={x} sizes="(max-width:899px) 92vw, 42vw" style={`--w:${Math.round(x.w*1.35)}px;--r:${(x.w/x.h).toFixed(3)}`}/>)}</div>:<p class="fala" set:html={p.sobre[0]}/>}
+<div>{f.length>0&&<h2 class="menor">{art?'Sobre':'Sobre o projeto'}</h2>}{p.sobre.slice(f.length?0:1).map(h=><p set:html={h}/>)}{art&&p.convide&&<p><b>Convide para</b> {p.convide}</p>}{dentro&&nums.length>0&&<ul class="nums in">{nums.map(x=><li><b>{x.b}</b><span set:html={x.h}/></li>)}</ul>}{!art&&p.links.length>0&&<div class="row">{p.links.map(l=><a class="btn alt" href={l.u}>{l.t}</a>)}</div>}{p.pdf&&<div class="row"><a class="btn" href={p.pdf} download>Baixar portfólio em PDF</a></div>}</div></div></section>
+{!dentro&&<section class="s orange"><div class="w"><h2>Em números</h2><ul class="nums">{nums.map(x=><li><b>{x.b}</b><span set:html={x.h}/></li>)}</ul></div></section>}

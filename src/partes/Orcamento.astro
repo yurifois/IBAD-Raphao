@@ -1,0 +1,4 @@
+---
+import Form from './Form.astro';const {p}=Astro.props;const jogos=p.mad;
+---
+<section class="s pale" id="orcamento"><div class="w two orc"><div><h2>{p.orc?.t||'Faça seu orçamento'}</h2><p class="lead" set:html={p.orc?.p||(jogos?'Conte o que você imagina. A mensagem vai direto para a equipe da Mad Pixel.':'Conte data, local e tipo de evento para receber uma proposta.')}/><div class="set2" data-cena="seta" data-id="orc" data-h=".2" data-cor="#b02c18" data-som="#6d1409" data-fundura=".5"></div></div><Form sel={p.url}/></div></section>

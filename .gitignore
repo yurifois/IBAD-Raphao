@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+public/img/
+public/docs/
+src/dados/site.json
+.env*

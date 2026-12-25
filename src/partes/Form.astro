@@ -1,0 +1,14 @@
+---
+import {site,EMAIL,EMAIL_JOGOS,LEIS} from '../dados';
+const {tipo='orcamento',sel=''}=Astro.props;const pj=tipo=='projeto',url=import.meta.env.PUBLIC_FORM_URL||'';
+const G=[['Artistas',site.artistas],['Projetos',[...site.projetos,...site.realizados]]];
+const S=(n,r,o)=>({n,r,o});
+const sels=[S('voce','Você é',['Pessoa física','Empresa ou MEI','Associação ou instituto','Escola ou órgão público','Grupo ou coletivo']),S('lei','Lei ou edital',['Ainda não sei',...LEIS.map(l=>l.n)]),S('fase','Fase do projeto',['Tenho uma ideia','Já tenho algo escrito','Projeto aprovado','Preciso prestar contas'])];
+---
+<form class:list={['form',pj&&'tres']} data-tipo={tipo} data-url={url} data-geral={EMAIL} data-jogos={EMAIL_JOGOS} novalidate>
+<label>Nome<input name="nome" autocomplete="name" required></label><label>Instituição ou empresa <input name="instituicao" autocomplete="organization"></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+{pj?<><label>Cidade e estado<input name="cidade"></label>{sels.map(s=><label>{s.r}<select name={s.n}>{s.o.map(o=><option>{o}</option>)}</select></label>)}<label>Área do projeto<input name="area"></label></>
+:<><label>O que você quer levar<select name="item">{G.map(([g,l],k)=><optgroup label={g}>{k==1&&<option value="teatro">Teatro Sara e Sua Turma</option>}{l.map(p=><option value={p.url} data-jogos={p.mad?'1':undefined} selected={p.url==sel}>{p.nome}</option>)}</optgroup>)}</select></label><label>Data prevista<input name="data" type="date"></label><label class="f">Cidade e local<input name="local"></label></>}
+<label class="f">{pj?'Conte a sua ideia':'Mensagem'}<textarea name="mensagem" rows="3"></textarea></label>
+<label class="mel" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+<div class="f env"><button class="btn">{url?'Enviar':'Preparar mensagem'}</button><small>Usamos seus dados só para responder a este pedido. <a href="/privacidade">Privacidade</a></small></div><div class="f saida" role="status" hidden></div></form>

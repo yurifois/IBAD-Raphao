@@ -1,0 +1,8 @@
+---
+import Pagina from '../partes/Pagina.astro';import Topo from '../partes/Topo.astro';import Itens from '../partes/Itens.astro';import {site,FRENTES,chave} from '../dados';
+const O=site.oque,resto=O.partes.slice(FRENTES.length),fim=resto.at(-1),meio=resto.slice(0,-1);
+---
+<Pagina titulo="O que fazemos" desc={O.frase} aqui="/o-que-fazemos"><Topo titulo="O que fazemos" frase={O.frase} forma="porta"><a class="btn" href="/#contato">Fale com a nossa equipe</a><a class="btn alt" href="/#projetos">Conheça nossos projetos</a></Topo>
+{FRENTES.map((f,i)=><section class:list={['s frt',i%2&&'inv']} id={f.id} style={`background:${f.c};color:${f.o}`}><div class="w"><div class="sim" data-cena={f.f} data-id={`f${i}`} data-h=".2" data-cor={f.o} data-som={f.s}></div><div><h2>{f.t}</h2><Itens i={f.i}/></div></div></section>)}
+{meio.map(p=>{const sub=p.s.slice(1),i=p.s[0].i,l=i.filter(x=>x.l),t=i.filter(x=>!x.l);return sub.length?<section class="s pale" id={chave(p.h)}><div class="w"><div class="two"><h2>{p.h}</h2><div><Itens i={i}/></div></div><div class="par2">{sub.map((s,k)=><article class={k?'c3':'c1'}><h3>{s.t}</h3><Itens i={s.i}/></article>)}</div></div></section>:<section class="s" id={chave(p.h)}><div class="w two lt"><div><h2>{p.h}</h2><div class="ant"><Itens i={t}/></div></div><div><Itens i={l}/></div></div></section>})}
+<section class="s orange cham"><div class="w"><h2>{fim.h}</h2><Itens i={fim.s[0].i}/><div class="row"><a class="btn esc" href="#contato">Fale com o IBAD</a></div></div></section></Pagina>

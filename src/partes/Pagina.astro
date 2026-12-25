@@ -1,0 +1,18 @@
+---
+import '@fontsource/outfit/latin-500.css';import '@fontsource/outfit/latin-600.css';import '@fontsource/outfit/latin-700.css';import '@fontsource/figtree/latin-400.css';import '@fontsource/figtree/latin-600.css';
+import '../estilo/base.css';import '../estilo/inicio.css';import '../estilo/paginas.css';
+import Logo from './Logo.astro';import {site,LETRAS,puro} from '../dados';
+const {titulo,desc,foto,aqui=''}=Astro.props;
+const T=titulo?`${titulo} | IBAD`:'IBAD, Instituto Brasileiro de Alto Desempenho',D=puro(desc||site.inicio.ap.ps[0]).slice(0,200),og=new URL(foto?.src||'/compartilhar.png',Astro.site),url=new URL(Astro.url.pathname,Astro.site);
+const M=[['/quem-somos','Quem somos'],['/o-que-fazemos','O que fazemos'],['/#projetos','Projetos'],['/#artistas','Artistas'],['/#incentivo','FAC, Conexão e Rouanet'],['/#presidente','Presidente'],['/#contato','Contato']];
+const noAr=!!(import.meta.env.SITE_NO_AR);
+---
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{T}</title><meta name="description" content={D}>{!noAr&&<meta name="robots" content="noindex">}<link rel="canonical" href={url}><meta name="theme-color" content="#b02c18"><link rel="icon" href="/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="IBAD"><meta property="og:title" content={T}><meta property="og:description" content={D}><meta property="og:url" content={url}><meta property="og:image" content={og}><meta name="twitter:card" content="summary_large_image"></head>
+<body><a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header id="topo"><div class="w"><a class="logo" href="/" aria-label="IBAD, página inicial"><Logo/></a><button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Principal">{M.map(([u,t])=><a href={u} aria-current={u==aqui?'page':undefined}>{t}</a>)}<a class="btn" href="/#crie">Crie seu projeto conosco</a></nav></div></header>
+<main id="conteudo"><slot/>
+<section id="contato" class="s"><div class="w fim"><div class="marca" data-cena="logo" data-id="fim" data-h=".3" data-cor="#ffffff" data-som="#480903"><svg class="letras" viewBox="5 6 229 207" aria-hidden="true"><path d={LETRAS}/></svg></div><div><h2>Contato</h2><dl>{site.contato.map(c=><div><dt>{c.b}</dt><dd set:html={c.h}/></div>)}</dl></div></div>
+<footer class="w"><p>Instituto Brasileiro de Alto Desempenho<br>CNPJ 22.391.142/0001-60</p><p class="lk"><a href="/quem-somos">O instituto</a><a href="/#projetos">Projetos</a><a href="/#artistas">Artistas</a><a href="https://www.saraesuaturma.com.br">Sara e Sua Turma</a><a href="/privacidade">Privacidade</a></p></footer></section>
+</main><script src="../scripts/pagina.js"></script></body></html>

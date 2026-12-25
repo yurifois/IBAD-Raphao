@@ -1,0 +1,11 @@
+---
+import Pagina from '../../partes/Pagina.astro';import Topo from '../../partes/Topo.astro';import Sobre from '../../partes/Sobre.astro';import Blocos from '../../partes/Blocos.astro';import Midia from '../../partes/Midia.astro';import Orcamento from '../../partes/Orcamento.astro';import Cartao from '../../partes/Cartao.astro';import {site} from '../../dados';
+export async function getStaticPaths() {
+  return site.artistas.map(p=>({params:{slug:p.slug},props:{p}}));
+}
+const {p}=Astro.props,todos=[...site.projetos,...site.realizados],pf=p.pf.map(u=>todos.find(x=>x.url==u));
+---
+<Pagina titulo={p.nome} desc={p.frase+'. '+p.sobre[0]} foto={p.capa}><Topo titulo={p.nome} frase={p.frase} forma={p.forma}><nav slot="antes" class="quem" aria-label="Artistas">{site.artistas.map(a=><a href={a.url} aria-current={a==p||a.slug==p.slug?'page':undefined}>{a.nome}</a>)}</nav><a class="btn" href="#orcamento">Faça seu orçamento</a>{p.links.map(l=><a class="btn alt" href={l.u}>{l.t}</a>)}</Topo>
+<Sobre p={p}/><Blocos blocos={p.blocos} slug={p.slug}/>
+{pf.length>0&&<section class="s deep"><div class="w"><h2>Portfólio</h2><div class:list={['cards',pf.length>4?'deitados':'faixa3']} style={`--q:${Math.max(3,Math.min(pf.length,6))}`}>{pf.map(x=><Cartao p={x}/>)}</div></div></section>}
+<Midia fotos={p.galeria.length>1?p.galeria:[]} videos={p.videos}/><Orcamento p={p}/></Pagina>

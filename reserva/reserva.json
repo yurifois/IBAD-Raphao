@@ -1,0 +1,319 @@
+{
+ "itens": {
+  "01/Sara e Sua Turma": {
+   "slug": "sara-e-sua-turma",
+   "forma": "livro",
+   "capa": "sara-turma",
+   "alt": "Personagens da coleção Sara e Sua Turma",
+   "galeria": [
+    [
+     "sara-praia",
+     "Cena da animação Sara vai à praia"
+    ],
+    [
+     "sou-de-brasilia",
+     "Capa do livro Sou de Brasília"
+    ],
+    [
+     "bau",
+     "Baú na capa do livro Quebrando o silêncio"
+    ]
+   ],
+   "destaque": [
+    "Teatro Sara e Sua Turma: As Aventuras de Sara"
+   ],
+   "botoes": {
+    "Quem criou": [
+     [
+      "Conheça a autora",
+      "/artistas/gisele-gama"
+     ]
+    ],
+    "Teatro Sara e Sua Turma: As Aventuras de Sara": [
+     [
+      "Faça o orçamento do teatro",
+      "#orcamento",
+      "teatro"
+     ]
+    ]
+   }
+  },
+  "01/Sou de Brasília": {
+   "slug": "sou-de-brasilia",
+   "forma": "livro",
+   "capa": "sou-de-brasilia",
+   "alt": "Capa do livro Sou de Brasília, de Gisele Gama",
+   "pos": "50% 14%"
+  },
+  "01/Piquenique da Inclusão": {
+   "slug": "piquenique-da-inclusao",
+   "forma": "pessoas",
+   "capa": "bau",
+   "alt": "Baú, personagem que usa aparelho auditivo, na capa do livro Quebrando o silêncio",
+   "destaque": [
+    "Como aderir"
+   ]
+  },
+  "01/Falando de Amor": {
+   "slug": "falando-de-amor",
+   "forma": "microfone",
+   "capa": "falando",
+   "alt": "Marca do espetáculo Falando de Amor",
+   "contida": 1,
+   "destaque": [
+    "Por que levar para a sua cidade"
+   ],
+   "botoes": {
+    "Quem é Dhi Ribeiro": [
+     [
+      "Página de Dhi Ribeiro",
+      "/artistas/dhi-ribeiro"
+     ]
+    ],
+    "Quem é Gisele Gama": [
+     [
+      "Página de Gisele Gama",
+      "/artistas/gisele-gama"
+     ]
+    ]
+   }
+  },
+  "01/Rosas de Samba": {
+   "slug": "rosas-de-samba",
+   "forma": "flor",
+   "arte": "rosa",
+   "cor": "c1",
+   "destaque": [
+    "Cada cidade tem as suas rosas"
+   ]
+  },
+  "01/Africane-se": {
+   "slug": "africane-se",
+   "forma": "tambor",
+   "arte": "afri",
+   "cor": "c2",
+   "destaque": [
+    "Um projeto que fala a língua de cada lugar"
+   ]
+  },
+  "01/Festa Preta": {
+   "slug": "festa-preta",
+   "forma": "pandeiro",
+   "capa": "festa-4",
+   "alt": "Público e banda na Festa Preta",
+   "galeria": [
+    [
+     "festa-1",
+     "Palco da Festa Preta"
+    ],
+    [
+     "festa-2",
+     "Festa Preta"
+    ],
+    [
+     "festa-3",
+     "Festa Preta"
+    ]
+   ],
+   "destaque": [
+    "A festa é da cidade que recebe"
+   ]
+  },
+  "01/A Mesada de Sara": {
+   "slug": "a-mesada-de-sara",
+   "forma": "moeda",
+   "capa": "mesada",
+   "alt": "Capa do livro A Mesada de Sara",
+   "pos": "50% 14%",
+   "destaque": [
+    "Para quem é"
+   ]
+  },
+  "01/Parado aí!": {
+   "slug": "parado-ai",
+   "forma": "sinal",
+   "capa": "parado",
+   "alt": "Capa do livro Parado aí!",
+   "pos": "50% 14%",
+   "destaque": [
+    "Para qualquer cidade"
+   ]
+  },
+  "01/Jogos Educacionais e Gamificação": {
+   "slug": "jogos-educacionais",
+   "forma": "controle",
+   "arte": "jogo",
+   "cor": "c3",
+   "mad": 1,
+   "destaque": [
+    "Game jams: quem já venceu agora também promove"
+   ],
+   "botoes": {
+    "Game jams: quem já venceu agora também promove": [
+     [
+      "Conheça o Game Summit",
+      "/projetos/game-summit"
+     ],
+     [
+      "Conheça a Escola Móvel de Jogos",
+      "/projetos/escola-movel-de-jogos"
+     ]
+    ]
+   }
+  },
+  "01/Escola Móvel de Jogos": {
+   "slug": "escola-movel-de-jogos",
+   "forma": "conteiner",
+   "arte": "cont",
+   "cor": "c4",
+   "mad": 1,
+   "destaque": [
+    "Para quem é"
+   ]
+  },
+  "01/Game Summit": {
+   "slug": "game-summit",
+   "forma": "trofeu",
+   "arte": "trof",
+   "cor": "c2",
+   "mad": 1,
+   "destaque": [
+    "Turismo, cultura e tecnologia no mesmo projeto"
+   ]
+  },
+  "02/Sara vai ao Japão": {
+   "slug": "sara-vai-ao-japao",
+   "forma": "livro",
+   "capa": "japao",
+   "alt": "Capa do livro Sara vai ao Japão, de Gisele Gama"
+  },
+  "02/Sarau Secreto – Ceilândia": {
+   "slug": "sarau-secreto-ceilandia",
+   "forma": "microfone",
+   "arte": "mic",
+   "cor": "c4"
+  },
+  "02/Lendo com Sara e Sua Turma": {
+   "slug": "lendo-com-sara",
+   "forma": "livro",
+   "capa": "sara-praia",
+   "alt": "Cena da animação Sara vai à praia",
+   "galeria": [
+    [
+     "sara-turma",
+     "Personagens da coleção Sara e Sua Turma"
+    ]
+   ]
+  },
+  "02/O Menino dos Brinquedos": {
+   "slug": "o-menino-dos-brinquedos",
+   "forma": "coracao",
+   "arte": "cora",
+   "cor": "c1"
+  },
+  "02/Purpurina Pura": {
+   "slug": "purpurina-pura",
+   "forma": "microfone",
+   "capa": "purpurina-1",
+   "alt": "Artistas no palco do Purpurina Pura",
+   "galeria": [
+    [
+     "purpurina-2",
+     "Purpurina Pura"
+    ]
+   ]
+  },
+  "02/Respeite-me!": {
+   "slug": "respeite-me",
+   "forma": "livro",
+   "capa": "respeite-me",
+   "alt": "Capa do livro Respeite-me!, de Gisele Gama",
+   "destaque": [
+    "Uma conversa que pode chegar à sua escola"
+   ]
+  },
+  "03/Sara e Sua Turma": {
+   "slug": "sara-e-sua-turma",
+   "forma": "livro",
+   "capa": "sara-turma",
+   "alt": "Personagens da coleção Sara e Sua Turma",
+   "galeria": [
+    [
+     "sara-praia",
+     "Cena da animação Sara vai à praia"
+    ],
+    [
+     "bau",
+     "Baú na capa do livro Quebrando o silêncio"
+    ]
+   ]
+  },
+  "03/Dhi Ribeiro": {
+   "slug": "dhi-ribeiro",
+   "forma": "microfone",
+   "capa": "festa-1",
+   "alt": "Palco da Festa Preta",
+   "galeria": [
+    [
+     "festa-4",
+     "Público e banda na Festa Preta"
+    ],
+    [
+     "festa-2",
+     "Festa Preta"
+    ]
+   ]
+  },
+  "03/Gisele Gama": {
+   "slug": "gisele-gama",
+   "forma": "livro",
+   "capa": "respeite-me",
+   "alt": "Capa do livro Respeite-me!, de Gisele Gama",
+   "galeria": [
+    [
+     "sara-turma",
+     "Personagens da coleção Sara e Sua Turma"
+    ],
+    [
+     "sou-de-brasilia",
+     "Capa do livro Sou de Brasília"
+    ],
+    [
+     "japao",
+     "Capa do livro Sara vai ao Japão"
+    ]
+   ]
+  },
+  "03/PH": {
+   "slug": "ph",
+   "forma": "pandeiro",
+   "arte": "pand",
+   "cor": "c3"
+  },
+  "03/Mad Pixel Studios": {
+   "slug": "mad-pixel-studios",
+   "forma": "controle",
+   "arte": "jogo",
+   "cor": "c5",
+   "mad": 1
+  }
+ },
+ "inicio": [
+  [
+   "festa-4",
+   "Público dança diante do palco na Festa Preta"
+  ],
+  [
+   "sou-de-brasilia",
+   "Capa do livro Sou de Brasília"
+  ],
+  [
+   "purpurina-1",
+   "Artistas no palco do Purpurina Pura"
+  ],
+  [
+   "respeite-me",
+   "Capa do livro Respeite-me!"
+  ]
+ ]
+}

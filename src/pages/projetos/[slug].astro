@@ -1,0 +1,7 @@
+---
+import Projeto from '../../partes/Projeto.astro';import {site} from '../../dados';
+export async function getStaticPaths() {
+  return site.projetos.map(p=>({params:{slug:p.slug},props:{p}}));
+}
+---
+<Projeto p={Astro.props.p}/>

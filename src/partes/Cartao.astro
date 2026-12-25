@@ -1,0 +1,5 @@
+---
+import Foto from './Foto.astro';import {ART} from '../dados';
+const {p,x='',sizes='(max-width:899px) 60vw, 30vw'}=Astro.props;
+---
+<a class:list={['card',x]} href={p.url}><span class="pic">{p.capa?<Foto f={p.capa} sizes={sizes}/>:<span class={`cov ${p.cor}`} set:html={ART[p.arte]}/>}</span><span class="leg"><b>{p.nome}</b><small>{p.frase}</small></span></a>

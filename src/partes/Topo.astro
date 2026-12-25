@@ -1,0 +1,4 @@
+---
+const {volta,titulo,frase,forma,simples=false}=Astro.props;
+---
+<section class="s topo"><div class="w tp"><div>{volta&&<p class="volta"><a href={volta[0]}>{volta[1]}</a></p>}<slot name="antes"/><h1 style={`--l:${Math.max(...titulo.split(' ').map(x=>x.length))}`} class:list={[titulo.length>22&&'longo']}>{titulo}</h1><p class="big">{frase}</p><div class="row"><slot/></div></div><div class="sim" data-cena={forma} data-id="topo" data-h=".18" data-cor="#ffffff" data-som="#6d1409"></div></div></section>

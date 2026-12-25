@@ -1,0 +1,5 @@
+---
+import Foto from './Foto.astro';const {fotos,videos}=Astro.props;const larg=f=>(f.w/f.h).toFixed(3);
+---
+{fotos.length>0&&<section class="s"><div class="w"><h2>Fotos</h2><div class:list={['gal',fotos.length>4&&'fita2']} tabindex={fotos.length>4?0:undefined}>{fotos.map(f=><button type="button" class="ft" data-zoom={f.src} aria-label={`Ampliar: ${f.alt}`} style={`--r:${larg(f)}`}><Foto f={f} sizes="(max-width:899px) 90vw, 45vw"/></button>)}</div></div></section>}
+{videos.length>0&&<section class="s pale"><div class:list={['w',videos.length==1&&'two vd1']}><h2>{videos.length==1?'Vídeo':'Vídeos'}</h2><div class="vids">{videos.map(v=><figure><a class="vid" href={`https://www.youtube.com/watch?v=${v.id}`} data-yt={v.id} aria-label={`Assistir: ${v.t}`}>{v.img&&<Foto f={v.img} sizes="(max-width:899px) 92vw, 55vw"/>}<i></i></a><figcaption>{v.t}</figcaption></figure>)}</div></div></section>}

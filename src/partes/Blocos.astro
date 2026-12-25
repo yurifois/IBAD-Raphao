@@ -1,0 +1,11 @@
+---
+import Itens from './Itens.astro';import {telas,chave} from '../dados';
+const {blocos,slug}=Astro.props;let n=0;const T=telas(blocos).map(t=>({...t,f:t.b[0].k?'red':n++%2?'':'pale'}));
+const cor=b=>b.k?'red':'';
+---
+{T.map(t=>{const b=t.b[0],l=b.i.findIndex(x=>x.l),antes=l<0?b.i:b.i.slice(0,l),dep=l<0?[]:b.i.slice(l);
+ const bot=b=>b.a&&<div class="row">{b.a.map(a=><a class="btn alt" href={a[1]} data-item={a[2]}>{a[0]}</a>)}</div>;
+ if(t.tipo=='dupla')return <section class={`dupla ${t.b.some(b=>b.k)?'':t.f+' lin'}`}>{t.b.map(b=><div class:list={['z',b.k?'red':t.b.some(b=>b.k)?'pale':'']} id={chave(b.h)}><h2 class="menor">{b.h}</h2><Itens i={b.i}/>{bot(b)}</div>)}</section>;
+ if(t.tipo=='passos'){const p=b.i[l];return <section class={`s ${t.f}`} id={chave(b.h)}><div class="w"><div class="two"><h2>{b.h}</h2><div><Itens i={antes}/></div></div><div class="passos" style={`--q:${p.l.length}`}><div class="linha" data-cena="etapas" data-id={slug+chave(b.h)} data-h=".2" data-cor={t.f=='red'?'#ffa21a':'#b02c18'} data-som="#6d1409" data-fundura="0"></div><ol>{p.l.map(e=><li><h3 set:html={e.b||e.h}/>{e.b&&<p set:html={e.h}/>}</li>)}</ol></div>{dep.length>1&&<div class="apos"><Itens i={dep.slice(1)}/></div>}{bot(b)}</div></section>}
+ if(t.tipo=='lista')return <section class={`s ${t.f}`} id={chave(b.h)}><div class="w two lt"><div><h2 class={b.h.length>34?'menor':''}>{b.h}</h2><div class="ant"><Itens i={antes}/></div>{bot(b)}</div><div><Itens i={dep}/></div></div></section>;
+ return <section class={`s ${t.f}`} id={chave(b.h)}><div class="w two"><h2>{b.h}</h2><div><Itens i={b.i} grande={t.n<330}/>{bot(b)}</div></div></section>})}
