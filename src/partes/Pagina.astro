@@ -5,7 +5,7 @@ import Logo from './Logo.astro';import {site,LETRAS,puro} from '../dados';
 const {titulo,desc,foto,aqui=''}=Astro.props;
 const T=titulo?`${titulo} | IBAD`:'IBAD, Instituto Brasileiro de Alto Desempenho',D=puro(desc||site.inicio.ap.ps[0]).slice(0,200),og=new URL(foto?.src||'/compartilhar.png',Astro.site),url=new URL(Astro.url.pathname,Astro.site);
 const M=[['/quem-somos','Quem somos'],['/o-que-fazemos','O que fazemos'],['/#projetos','Projetos'],['/#artistas','Artistas'],['/#incentivo','FAC, Conexão e Rouanet'],['/#presidente','Presidente'],['/#contato','Contato']];
-const noAr=!!(import.meta.env.SITE_NO_AR);
+const noAr=Astro.site.hostname==='www.institutoibad.com.br'&&!Astro.url.pathname.startsWith('/404'); // só o endereço oficial aparece no Google
 ---
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{T}</title><meta name="description" content={D}>{!noAr&&<meta name="robots" content="noindex">}<link rel="canonical" href={url}><meta name="theme-color" content="#b02c18"><link rel="icon" href="/icone.svg" type="image/svg+xml">
