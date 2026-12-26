@@ -11,7 +11,7 @@ const principal=n=>{const d=ls(C,1).find(x=>x.startsWith(n));if(!d)throw Error(`
 
 /* texto */
 const limpo=h=>{const urls=[];return h.replace(/<(style|script)[\s\S]*?<\/\1>/gi,'').replace(/<strong\b[^>]*>/gi,'<b>').replace(/<\/strong>/gi,'</b>').replace(/<br\s*\/?>/gi,' ')
- .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi,(m,u,t)=>{u=u.replace(/&amp;/g,'&');const g=u.match(/^https:\/\/www\.google\.com\/url\?q=([^&]+)/);if(g)u=decodeURIComponent(g[1]);u=u.replace(/^https?:\/\/([^/]+)\/(?:projetos|realizados|artistas)\/([\w-]+)\/?$/,(m,s,p)=>s=='ibad-neon.vercel.app'||(process.env.SITE_NO_AR||'').includes(s)?'#'+p:m);if(!/^(https?:|mailto:|tel:|#)/i.test(u))return t;urls.push(u);return`\u0001${urls.length-1}\u0002${t}\u0003`})
+ .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi,(m,u,t)=>{u=u.replace(/&amp;/g,'&');const g=u.match(/^https:\/\/www\.google\.com\/url\?q=([^&]+)/);if(g)u=decodeURIComponent(g[1]);u=u.replace(/^https?:\/\/([^/]+)\/(?:projetos|realizados|artistas)\/([\w-]+)\/?$/,(m,s,p)=>['ibad-neon.vercel.app','institutoibad.com.br','www.institutoibad.com.br'].includes(s)?'#'+p:m);if(!/^(https?:|mailto:|tel:|#)/i.test(u))return t;urls.push(u);return`\u0001${urls.length-1}\u0002${t}\u0003`})
  .replace(/<(?!\/?b>)[^>]*>/g,'').replace(/\u0001(\d+)\u0002/g,(m,i)=>`<a href="${urls[i].replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">`).replace(/\u0003/g,'</a>').replace(/\s+/g,' ').trim()};
 const puro=h=>h.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
 function partes(arq){const t=fs.readFileSync(arq,'utf8'),re=/<(h[1-6]|p|ul|ol)\b[^>]*>([\s\S]*?)<\/\1>/gi,out=[];let m,at;
