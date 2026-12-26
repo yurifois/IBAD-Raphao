@@ -40,7 +40,7 @@ function iniciar(op={}){
   K=[...document.querySelectorAll('[data-cena]')].map(el=>{const d=el.dataset,al=d.alvo?document.querySelector(d.alvo):el;let s;
    if(d.p!=null){const z=el.closest('section'),r=z.getBoundingClientRect();s=r.top+scrollY+d.p*(r.height-H)}else{const r=el.getBoundingClientRect();s=r.top+scrollY+r.height/2-H/2}
    let n=d.cena;if(n=='etapas'&&W<900)n='etapasv';
-   return{id:d.id||d.cena,el,al,f:F[n],s,h:(d.h==null?.12:+d.h)*H,cor:hex(W<900&&d.corM||d.cor||'#ffffff'),som:hex(d.som||'#7d160d'),fund:d.fundura==null?1:+d.fundura}}).sort((a,b)=>a.s-b.s);
+   return{id:d.id||d.cena,el,al,f:F[n],s,h:(d.h==null?.12:+d.h)*H,cor:hex((W<900||H<=500)&&d.corM||d.cor||'#ffffff'),som:hex(d.som||'#7d160d'),fund:d.fundura==null?1:+d.fundura}}).sort((a,b)=>a.s-b.s);
   K.forEach((k,i)=>{k.com=document.querySelectorAll(`[data-com="${k.id}"]`);if(i&&K[i-1].s+K[i-1].h>k.s-k.h){const m=(k.s-K[i-1].s)/2*.7;K[i-1].h=Math.min(K[i-1].h,m);k.h=Math.min(k.h,m)}})}
  const alvo=()=>{const y=scrollY;if(y<=K[0].s)return 0;for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(y<=a.s+a.h)return i;if(y<b.s-b.h)return i+(y-a.s-a.h)/(b.s-b.h-a.s-a.h)}return K.length-1};
  function caixa(k){const r=k.al.getBoundingClientRect(),[x,y,w,h]=k.f.b;if(k.f.e)return[r.width/w,r.height/h,r.left-x*r.width/w,r.top-y*r.height/h,1];
