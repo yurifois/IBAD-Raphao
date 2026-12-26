@@ -1,0 +1,30 @@
+# Olha a pasta do Drive a cada 10 minutos (o GitHub pode atrasar). Versão nova: grava em .versao-drive, e a Vercel publica.
+name: Vigiar o Drive
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: drive
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          URL: https://script.google.com/macros/s/AKfycbwAAcIl1DzAULPyfdXDHALTBwcxfTfEeUqEV2-j2sOr127ztl0FvNa5KVwFnbI-hg57/exec
+        run: |
+          v=$(curl -sfL --retry 2 --max-time 60 -d '{"acao":"versao"}' "$URL" | jq -r '.versao // empty' || true)
+          if ! [[ "$v" =~ ^[0-9a-f]{64}$ ]]; then echo "::warning::O Drive não respondeu; tenta de novo na próxima."; exit 0; fi
+          # O GitHub desliga vigias de repositórios parados há 60 dias: aos 40 dias grava a data para continuar ligado
+          dias=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          if [ "$v" = "$(head -1 .versao-drive)" ] && [ "$dias" -lt 40 ]; then echo "Nada mudou."; exit 0; fi
+          printf '%s\n%s\n' "$v" "$(date -u +%F)" > .versao-drive
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .versao-drive
+          git commit -m 'O conteúdo do Drive mudou'
+          git push

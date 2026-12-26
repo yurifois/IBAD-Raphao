@@ -1,11 +1,13 @@
-// Montagem do site. Com PUBLIC_FORM_URL e DRIVE_SEGREDO, baixa as pastas do Drive para .drive/ e monta com elas;
-// sem as duas, usa conteudo/. Falha de rede ou de acesso para a montagem, e o site que está no ar continua como estava.
+// Montagem do site. Na Vercel, com PUBLIC_FORM_URL, baixa as pastas do Drive para .drive/ e monta com elas;
+// fora dela, usa conteudo/. A Vercel se identifica com o crachá de cada publicação (OIDC): não há senha para guardar.
+// Falha de rede ou de acesso para a montagem, e o site que está no ar continua como estava.
 import fs from 'node:fs';import path from 'node:path';import {html} from './docx.mjs';
-const url=process.env.PUBLIC_FORM_URL,segredo=process.env.DRIVE_SEGREDO,S=path.resolve(import.meta.dirname,'..'),D=path.join(S,'.drive');
+const url=process.env.PUBLIC_FORM_URL,cracha=process.env.VERCEL_OIDC_TOKEN,S=path.resolve(import.meta.dirname,'..'),D=path.join(S,'.drive');
 const DOC='application/vnd.google-apps.document',DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document',EXT={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','application/pdf':'.pdf'},MAX=25e6;
 const seguro=n=>n.normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').trim().replace(/^\.+|\.+$/g,'')||'sem nome';
-async function pedir(corpo){for(let i=1;;i++)try{const r=await fetch(url,{method:'POST',body:JSON.stringify({...corpo,segredo}),signal:AbortSignal.timeout(120000)}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}catch(e){if(i>=3)throw Error(`O Drive não respondeu (${corpo.acao}): ${e.message}`);await new Promise(o=>setTimeout(o,1500*i))}}
-if(url&&segredo){const{arquivos}=await pedir({acao:'indice',gancho:process.env.DEPLOY_HOOK||''});fs.rmSync(D,{recursive:true,force:true});const alvo=new Map(),pastas=new Set();
+async function pedir(corpo){for(let i=1;;i++)try{const r=await fetch(url,{method:'POST',body:JSON.stringify({...corpo,cracha}),signal:AbortSignal.timeout(120000)}),j=await r.json();if(!j.ok)throw Error(j.erro);return j}catch(e){if(i>=3)throw Error(`O Drive não respondeu (${corpo.acao}): ${e.message}`);await new Promise(o=>setTimeout(o,1500*i))}}
+if(url&&process.env.VERCEL&&!cracha)throw Error('A Vercel não deu o crachá (OIDC) para ler o Drive.');
+if(url&&cracha){const{arquivos}=await pedir({acao:'indice'});fs.rmSync(D,{recursive:true,force:true});const alvo=new Map(),pastas=new Set();
  for(const a of arquivos.sort((x,y)=>x.mod<y.mod?-1:1)){const c=a.cam.split('/').map(seguro);if(!a.cam||c.length>2||!/^0[1-9]/.test(c[0]))continue;pastas.add(c[0]);
   let n=seguro(a.n);const word=a.tipo===DOC||a.tipo===DOCX;if(word)n=n.replace(/\.docx?$/i,'')+'.html';else if(EXT[a.tipo]){if(!/\.(jpe?g|png|webp|pdf)$/i.test(n))n+=EXT[a.tipo]}else if(!/\.hei[cf]$/i.test(n))continue;
   alvo.set([...c,n].join('/'),{...a,word})} // dois com o mesmo nome: fica o mais recente
