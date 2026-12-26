@@ -2,7 +2,7 @@
 // fora dela, usa conteudo/. A Vercel se identifica com o crachá de cada publicação (OIDC): não há senha para guardar.
 // A cada montagem entrega ao Google o DEPLOY_HOOK, que ele chama quando as pastas mudam.
 // Falha de rede ou de acesso para a montagem, e o site que está no ar continua como estava.
-import fs from 'node:fs';import path from 'node:path';import {html} from './docx.mjs';
+import fs from 'node:fs';import crypto from 'node:crypto';import path from 'node:path';import {html} from './docx.mjs';
 const url=process.env.PUBLIC_FORM_URL,cracha=process.env.VERCEL_OIDC_TOKEN,S=path.resolve(import.meta.dirname,'..'),D=path.join(S,'.drive');
 const DOC='application/vnd.google-apps.document',DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document',EXT={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','application/pdf':'.pdf'},MAX=25e6;
 const seguro=n=>n.normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').trim().replace(/^\.+|\.+$/g,'')||'sem nome';
@@ -17,5 +17,7 @@ if(url&&cracha){const{arquivos}=await pedir({acao:'indice',gancho:process.env.DE
   if(/\.hei[cf]$/i.test(f)){fs.writeFileSync(o,'');continue}if(a.tam>MAX){console.log('AVISO',f+': maior que 25 MB');continue}
   const b=Buffer.from((await pedir({acao:'arquivo',id:a.id})).dados,'base64');if(!a.word){fs.writeFileSync(o,b);continue}
   let h;try{h=html(b)}catch(e){console.log('AVISO',f+': '+e.message);continue}fs.writeFileSync(o,h)}}));
- console.log(`Drive: ${arquivos.length} arquivos na pasta, ${alvo.size} usados.`);process.env.CONTEUDO=D}else console.log('Drive ainda não ligado: usando conteudo/.');
+ console.log(`Drive: ${arquivos.length} arquivos na pasta, ${alvo.size} usados.`);process.env.CONTEUDO=D;
+ // pasta renomeada: o documento Texto (que não muda de código) diz qual projeto ou artista ela é
+ process.env.ORIGEM=JSON.stringify(Object.fromEntries([...alvo].filter(([f,a])=>a.word&&/\/texto\.html$/i.test(f)).map(([f,a])=>[f.slice(0,2)+'/'+f.split('/')[1],crypto.createHash('sha256').update(a.id).digest('hex').slice(0,16)])))}else console.log('Drive ainda não ligado: usando conteudo/.');
 await import('./preparar.mjs');

@@ -35,25 +35,28 @@ async function video(l){const id=l.u.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/e
  return{id,t:l.t,img:fs.existsSync(f)?await foto(f,''):null}}
 
 /* projetos e artistas */
+const ORIGEM=JSON.parse(process.env.ORIGEM||'{}'),deAntes=(k,n)=>R.itens[k+'/'+n]?k+'/'+n:R.origem[ORIGEM[k+'/'+n]]||'';
 const RESERVADO=['frase','funcao','sobre','convide-para','portfolio','numeros','links','videos','chamada-do-orcamento'];
-async function item(k,dir,nome,tipo){const d=path.join(dir,nome),x=texto(d),r=R.itens[k+'/'+nome],novo=!r;
- const tit=k=='02'&&!r?R.itens['01/'+nome]:k=='01'&&!r?R.itens['02/'+nome]:null,v=r||tit||{},arqs=ls(d),fc=arqs.find(n=>ehImg(n)&&chave(semExt(n))=='capa');
+async function item(k,dir,nome,tipo){const d=path.join(dir,nome),x=texto(d),de=deAntes(k,nome),r=R.itens[de],novo=!r;
+ const tit=k=='02'&&!r?R.itens['01/'+nome]:k=='01'&&!r?R.itens['02/'+nome]:null,v=r||tit||{},arqs=ls(d),is=arqs.filter(ehImg),fc=is.find(n=>chave(semExt(n))=='capa')||is.find(n=>chave(semExt(n))==chave(nome))||(is.length==1?is[0]:undefined); // sem "Capa": vale a imagem com o nome da pasta, ou a única que houver
  if(!x){aviso(nome,'falta o documento Texto');return null}if(!fc&&novo&&!tit){aviso(nome,'falta a imagem Capa');return null}
  for(const n of arqs)if(/\.(heic|heif)$/i.test(n))aviso(nome+'/'+n,'HEIC não funciona, salve em JPG');
  const p=n=>x.find(q=>chave(q.h)==n),frase=puro(ps(p('frase')||p('funcao'))[0]||'');if(!frase||!p('sobre')){aviso(nome,'falta Frase (ou Função) ou Sobre');return null}
  let capa=fc?await foto(path.join(d,fc),nome):v.capa?await res(v.capa,v.alt,{contida:v.contida,pos:v.pos}):null;
  const gf=arqs.filter(n=>ehImg(n)&&n!=fc);const galeria=(await Promise.all(gf.length?gf.map(n=>foto(path.join(d,n),nome)):fc&&v.capa?[]:(v.galeria||[]).map(([n,a])=>res(n,a)))).filter(Boolean);
  const c=p('chamada-do-orcamento'),slug=v.slug||chave(nome);let pdf;const fp=tipo=='artista'&&arqs.find(n=>/\.pdf$/i.test(n)&&chave(semExt(n))=='portfolio');if(fp){pdf=`/docs/${slug}-portfolio.pdf`;fs.copyFileSync(path.join(d,fp),path.join(PUB,pdf))}
- return{slug,url:`/${{projeto:'projetos',realizado:'realizados',artista:'artistas'}[tipo]}/${slug}`,tipo,nome,frase,sobre:ps(p('sobre')),convide:puro(ps(p('convide-para'))[0]||''),numeros:pares(p('numeros')),
-  blocos:x.filter(q=>!RESERVADO.includes(chave(q.h))&&q.i.length).map(q=>({...q,k:(v.destaque||[]).includes(q.h),a:v.botoes?.[q.h]})),pf:linhas(p('portfolio')).map(q=>puro(q.b||q.h)),links:links(p('links')),videos:(await Promise.all(links(p('videos')).map(video))).filter(Boolean),
+ return{antes:de.slice(3),slug,url:`/${{projeto:'projetos',realizado:'realizados',artista:'artistas'}[tipo]}/${slug}`,tipo,nome,frase,sobre:ps(p('sobre')),convide:puro(ps(p('convide-para'))[0]||''),numeros:pares(p('numeros')),
+  blocos:x.filter(q=>!RESERVADO.includes(chave(q.h))&&q.i.length).map(q=>({...q,k:(v.destaque||[]).includes(q.h),a:v.botoes?.[q.h]?.map(b=>[...b])})),pf:linhas(p('portfolio')).map(q=>puro(q.b||q.h)),links:links(p('links')),videos:(await Promise.all(links(p('videos')).map(video))).filter(Boolean),
   orc:c?{t:puro(ps(c)[0]||''),p:ps(c).slice(1).join(' ')}:null,capa,arte:v.arte||'edu',cor:v.cor||'c1',forma:v.forma||(tipo=='artista'?'microfone':'livro'),galeria,pdf,mad:!!v.mad}}
 const ordem=Object.keys(R.itens);
-async function grupo(k,tipo){const d=principal(k),i=n=>{const p=ordem.indexOf(k+'/'+n);return p<0?999:p};const o=[],vistos=new Set();for(const n of ls(d,1).map(x=>x.normalize('NFC')).sort((a,b)=>i(a)-i(b)||nat(a,b))){const r=await item(k,d,n,tipo);if(!r)continue;if(vistos.has(r.slug)){aviso(n,'nome repetido');continue}vistos.add(r.slug);o.push(r)}return o}
+async function grupo(k,tipo){const d=principal(k),i=n=>{const p=ordem.indexOf(deAntes(k,n));return p<0?999:p};const o=[],vistos=new Set();for(const n of ls(d,1).map(x=>x.normalize('NFC')).sort((a,b)=>i(a)-i(b)||nat(a,b))){const r=await item(k,d,n,tipo);if(!r)continue;if(vistos.has(r.slug)){aviso(n,'nome repetido');continue}vistos.add(r.slug);o.push(r)}return o}
 
 fs.mkdirSync(path.join(PUB,'img'),{recursive:true});fs.rmSync(path.join(PUB,'docs'),{recursive:true,force:true});fs.mkdirSync(path.join(PUB,'docs'),{recursive:true});
 const [projetos,realizados,artistas]=await Promise.all([grupo('01','projeto'),grupo('02','realizado'),grupo('03','artista')]);
 if(!projetos.length||!artistas.length)throw Error('Nenhum projeto ou artista encontrado. O site não foi alterado.');
-const todos=[...projetos,...realizados],acha=n=>todos.find(p=>chave(p.nome)==chave(n));
+const todos=[...projetos,...realizados],acha=n=>todos.find(p=>chave(p.nome)==chave(n))||todos.find(p=>p.antes&&chave(p.antes)==chave(n));
+// botões internos: seguem o nome atual da pasta e somem se a página não existe mais
+for(const x of[...todos,...artistas])for(const b of x.blocos)if(b.a)b.a=b.a.filter(a=>!/^\/(projetos|realizados|artistas)\//.test(a[1])||[...todos,...artistas].some(p=>p.url==a[1])).map(a=>{const p=[...todos,...artistas].find(p=>p.url==a[1]);return p&&p.antes&&p.antes!=p.nome&&a[0].includes(p.antes)?['Conheça: '+p.nome,...a.slice(1)]:a});
 for(const a of artistas)a.pf=a.pf.map(n=>{const p=acha(n);if(!p)aviso(a.nome,'Portfólio não encontrado',n);return p?.url}).filter(Boolean);
 const dentro=h=>h.replace(/<a href="#([\w-]+)">([\s\S]*?)<\/a>/g,(m,s,t)=>{const p=[...todos,...artistas].find(q=>q.slug==s);return p?`<a href="${p.url}">${t}</a>`:t});
 for(const x of[...todos,...artistas])for(const b of[{i:x.sobre.map(h=>({h}))},...x.blocos])for(const q of b.i)if(q.h)q.h=dentro(q.h);
