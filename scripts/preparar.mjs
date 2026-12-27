@@ -27,6 +27,8 @@ const links=p=>linhas(p).flatMap(x=>[...(x.h||'').matchAll(/<a href="([^"]*)">([
 const ehImg=n=>/\.(jpe?g|png|webp)$/i.test(n),usados=new Set();
 async function foto(arq,alt,ex={}){try{const st=fs.statSync(arq);if(st.size>25e6){aviso(arq,'maior que 25 MB');return null}
  const h=crypto.createHash('sha1').update(fs.readFileSync(arq)).digest('hex').slice(0,8),nome=chave(semExt(path.basename(arq))).slice(0,40)+'-'+h,m=await sharp(arq).rotate().toBuffer({resolveWithObject:true}).then(r=>r.info),ws=[480,960,1600].filter(w=>w<m.width);ws.push(Math.min(m.width,2000));
+ // logo com fundo transparente: aparece inteiro, sobre preto (ou sobre branco, se ele não tiver partes claras)
+ if(m.channels==4&&ex.contida===undefined){const{data:q}=await sharp(arq).ensureAlpha().resize(64,64,{fit:'inside'}).raw().toBuffer({resolveWithObject:true});let vaz=0,vis=0,luz=0;for(let i=0;i<q.length;i+=4){if(q[i+3]<128){vaz++;continue}vis++;if(q[i]*.3+q[i+1]*.59+q[i+2]*.11>200)luz++}if(vaz>q.length/4*.1)ex={...ex,contida:true,claro:luz<vis*.03}}
  const set=[];for(const w of[...new Set(ws)]){const f=`${nome}-${w}.webp`,o=path.join(PUB,'img',f);usados.add(f);if(!fs.existsSync(o))await sharp(arq).rotate().resize({width:w}).webp({quality:80}).toFile(o);set.push(`/img/${f} ${w}w`)}
  return{src:set.at(-1).split(' ')[0],set:set.join(', '),w:m.width,h:m.height,alt,...ex}}catch(e){aviso(arq,'imagem com defeito',e.message);return null}}
 const res=(n,alt,ex)=>foto(path.join(RI,n+'.jpg'),alt,ex);

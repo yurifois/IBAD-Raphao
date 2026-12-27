@@ -1,5 +1,7 @@
 ---
 import Foto from './Foto.astro';import {ART} from '../dados';
-const {p,x='',sizes='(max-width:899px) 60vw, 30vw'}=Astro.props;
+// caixa: formato da moldura (largura/altura). Foto parecida com a moldura preenche tudo; muito diferente aparece inteira, com ela mesma desfocada atrás.
+const {p,x='',sizes='(max-width:899px) 60vw, 30vw',caixa=1.5}=Astro.props;
+const f=p.capa,r=f?f.w/f.h:1,corte=1-Math.min(r/caixa,caixa/r),inteira=f&&!f.contida&&corte>(p.tipo=='artista'?.36:.1);
 ---
-<a class:list={['card',x]} href={p.url}><span class="pic">{p.capa?<Foto f={p.capa} sizes={sizes}/>:<span class={`cov ${p.cor}`} set:html={ART[p.arte]}/>}</span><span class="leg"><b>{p.nome}</b><small>{p.frase}</small></span></a>
+<a class:list={['card',x]} href={p.url}><span class="pic">{!f?<span class={`cov ${p.cor}`} set:html={ART[p.arte]}/>:inteira?<span class="int"><img src={f.set.split(' ')[0]} alt="" aria-hidden="true" loading="lazy" decoding="async"><Foto f={{...f,pos:undefined}} sizes={sizes}/></span>:<Foto f={p.tipo=='artista'&&r<1?{pos:'50% 15%',...f}:f} sizes={sizes}/>}</span><span class="leg"><b>{p.nome}</b><small>{p.frase}</small></span></a>
